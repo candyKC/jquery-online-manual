@@ -1,6 +1,7 @@
 /**
  * API 数据文件 - 核心模块
  * 包含 jQuery 核心（Core）相关的所有 API 方法
+ * 所有示例均支持演示+代码展示
  */
 import type { ApiItem } from '@/types';
 
@@ -22,13 +23,42 @@ export const coreApiItems: ApiItem[] = [
     examples: [
       {
         title: '查找所有 p 元素',
-        code: `$("p").css("color", "red");`,
-        description: '将所有 p 元素的字体颜色设为红色',
+        description: '选择所有段落元素并改变文字颜色为红色',
+        html: `<div class="demo-box">
+  <p>这是第一段文字</p>
+  <p>这是第二段文字</p>
+  <p>这是第三段文字</p>
+  <button id="btn1">点击改变颜色</button>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+.demo-box p { margin: 10px 0; }
+.demo-box button { padding: 8px 16px; background: #007bff; color: white; border: none; cursor: pointer; }`,
+        code: `$("#btn1").click(function() {
+  $("p").css("color", "red");
+});`,
+        showDemo: true,
       },
       {
         title: '在特定上下文中查找',
-        code: `$("div.foo").find("p.bar");\n// 等同于\n$("p.bar", $("div.foo")[0]);`,
-        description: '在 div.foo 元素内查找 p.bar 元素',
+        description: '在指定容器内查找元素',
+        html: `<div class="demo-box">
+  <div id="container1">
+    <span>容器1内的span</span>
+  </div>
+  <div id="container2">
+    <span>容器2内的span</span>
+  </div>
+  <button id="btn2">高亮容器1内的span</button>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+.demo-box div { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+.demo-box span { display: block; padding: 5px; background: #e9ecef; border-radius: 4px; }
+.highlight { background: yellow !important; }
+.demo-box button { padding: 8px 16px; background: #007bff; color: white; border: none; cursor: pointer; margin-top: 10px; }`,
+        code: `$("#btn2").click(function() {
+  $("span", "#container1").addClass("highlight");
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -49,8 +79,19 @@ export const coreApiItems: ApiItem[] = [
     examples: [
       {
         title: '动态创建元素',
-        code: `$("<div><p>Hello</p></div>").appendTo("body");`,
-        description: '将包含段落的 div 元素追加到 body 中',
+        description: '创建新的 DOM 元素并添加到页面中',
+        html: `<div class="demo-box">
+  <div id="target">目标区域</div>
+  <button id="btn-create">动态创建元素</button>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+#target { min-height: 50px; padding: 15px; background: #f0f0f0; margin-bottom: 10px; border-radius: 4px; }
+.demo-box button { padding: 8px 16px; background: #28a745; color: white; border: none; cursor: pointer; }
+.new-item { padding: 8px; margin: 5px 0; background: #d4edda; border-radius: 4px; border-left: 4px solid #28a745; }`,
+        code: `$("#btn-create").click(function() {
+  $("<div class='new-item'>动态创建的元素</div>").appendTo("#target");
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -70,8 +111,20 @@ export const coreApiItems: ApiItem[] = [
     examples: [
       {
         title: 'DOM 就绪后执行',
-        code: `$(function() {\n  // DOM 加载完毕后执行的代码\n  console.log("Document is ready!");\n});`,
-        description: '当 DOM 完全加载后，在控制台输出提示信息',
+        description: 'DOM 加载完毕后修改元素内容',
+        html: `<div class="demo-box">
+  <p id="ready-text">等待 DOM 加载...</p>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+#ready-text { color: #666; font-size: 16px; }`,
+        code: `// 简写形式，DOM 就绪后执行
+$(function() {
+  $("#ready-text")
+    .text("DOM 已就绪！")
+    .css("color", "green")
+    .css("font-weight", "bold");
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -112,9 +165,30 @@ export const coreApiItems: ApiItem[] = [
     returnValue: 'jQuery',
     examples: [
       {
-        title: '遍历所有 img 元素',
-        code: `$("img").each(function(i) {\n  this.alt = "这是第 " + (i + 1) + " 张图片";\n});`,
-        description: '为所有图片元素设置不同的 alt 文本',
+        title: '遍历列表项',
+        description: '为每个列表项添加序号',
+        html: `<div class="demo-box">
+  <ul id="item-list">
+    <li>苹果</li>
+    <li>香蕉</li>
+    <li>橙子</li>
+    <li>葡萄</li>
+  </ul>
+  <button id="btn3">添加序号</button>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+#item-list { list-style: none; padding: 0; }
+#item-list li { padding: 10px 15px; margin: 5px 0; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #dee2e6; transition: all 0.3s; }
+#item-list li:hover { background: #e9ecef; }
+.demo-box button { padding: 8px 16px; background: #007bff; color: white; border: none; cursor: pointer; margin-top: 10px; }`,
+        code: `$("#btn3").click(function() {
+  $("#item-list li").each(function(index) {
+    var itemText = $(this).text();
+    $(this).text((index + 1) + ". " + itemText);
+    $(this).css("border-left-color", "#007bff");
+  });
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -132,7 +206,7 @@ export const coreApiItems: ApiItem[] = [
     deprecatedNote: '从 jQuery 1.8 开始废弃，请使用 .length 属性代替',
     examples: [
       {
-        title: '计算元素个数',
+        title: '计算元素个数（已废弃）',
         code: `$(document.body).click(function() {\n  $(this).after("<div>" + $("div").size() + " 个 div</div>");\n});`,
         description: '点击 body 后显示当前 div 元素的数量',
       },
@@ -151,8 +225,23 @@ export const coreApiItems: ApiItem[] = [
     examples: [
       {
         title: '统计元素数量',
-        code: `console.log($("div").length);`,
-        description: '在控制台输出 div 元素的数量',
+        description: '获取页面上元素的个数',
+        html: `<div class="demo-box">
+  <div class="item">元素 1</div>
+  <div class="item">元素 2</div>
+  <div class="item">元素 3</div>
+  <p id="count-result">点击按钮统计</p>
+  <button id="btn-count">统计 .item 数量</button>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+.item { padding: 10px; margin: 5px 0; background: #e3f2fd; border-radius: 4px; }
+#count-result { margin: 10px 0; font-weight: bold; color: #007bff; }
+.demo-box button { padding: 8px 16px; background: #007bff; color: white; border: none; cursor: pointer; }`,
+        code: `$("#btn-count").click(function() {
+  var count = $(".item").length;
+  $("#count-result").text("共有 " + count + " 个 .item 元素");
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -197,9 +286,25 @@ export const coreApiItems: ApiItem[] = [
     returnValue: 'Element, Array',
     examples: [
       {
-        title: '获取指定元素',
-        code: `console.log($("img").get(0));`,
-        description: '获取第一个 img 元素',
+        title: '获取指定 DOM 元素',
+        description: '将 jQuery 对象转为原生 DOM 元素操作',
+        html: `<div class="demo-box">
+  <p id="p1">第一段</p>
+  <p id="p2">第二段</p>
+  <p id="p3">第三段</p>
+  <button id="btn-dom">获取第二个元素</button>
+  <p id="dom-result"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+.demo-box p { margin: 8px 0; padding: 8px; }
+.demo-box button { padding: 8px 16px; background: #6f42c1; color: white; border: none; cursor: pointer; margin-top: 10px; }
+#dom-result { color: #6f42c1; font-weight: bold; }`,
+        code: `$("#btn-dom").click(function() {
+  // 通过 get(index) 获取原生 DOM 元素
+  var elem = $("p").get(1);
+  $("#dom-result").text("原生元素标签名: " + elem.tagName + ", 内容: " + elem.textContent);
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -219,8 +324,28 @@ export const coreApiItems: ApiItem[] = [
     examples: [
       {
         title: '获取元素索引',
-        code: `var listItem = $("#bar");\n$("li").index(listItem);`,
-        description: '获取 id 为 bar 的 li 元素在同辈中的索引',
+        description: '查找元素在兄弟元素中的位置',
+        html: `<div class="demo-box">
+  <ul>
+    <li>项目 A</li>
+    <li id="target-li">项目 B</li>
+    <li>项目 C</li>
+    <li>项目 D</li>
+  </ul>
+  <button id="btn-index">获取项目 B 的索引</button>
+  <p id="index-result"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+.demo-box ul { list-style: none; padding: 0; }
+.demo-box li { padding: 10px 15px; margin: 5px 0; background: #f8f9fa; border-radius: 4px; cursor: pointer; }
+.demo-box li:hover { background: #e9ecef; }
+#index-result { margin-top: 10px; color: #007bff; font-weight: bold; }
+.demo-box button { padding: 8px 16px; background: #007bff; color: white; border: none; cursor: pointer; margin-top: 10px; }`,
+        code: `$("#btn-index").click(function() {
+  var idx = $("#target-li").index();
+  $("#index-result").text("项目 B 的索引位置是: " + idx);
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -242,8 +367,36 @@ export const coreApiItems: ApiItem[] = [
     examples: [
       {
         title: '存储和读取数据',
-        code: `$("div").data("greeting", "Hello World");\nconsole.log($("div").data("greeting"));`,
-        description: '在 div 上存储数据并读取',
+        description: '在元素上存储自定义数据',
+        html: `<div class="demo-box">
+  <div id="user-card" style="padding: 15px; background: #f0f0f0; cursor: pointer; border-radius: 8px;">
+    <h4>用户卡片</h4>
+    <p>点击这里查看存储的数据</p>
+  </div>
+  <p id="data-output"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+#user-card { transition: background 0.3s; }
+#user-card:hover { background: #e0e0e0; }
+#data-output { margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 4px; border-left: 4px solid #007bff; }`,
+        code: `// 存储数据
+$("#user-card").data("user", {
+  name: "张三",
+  age: 28,
+  city: "北京"
+});
+
+// 读取数据
+$("#user-card").click(function() {
+  var user = $(this).data("user");
+  $("#data-output").html(
+    "<strong>存储的数据：</strong><br>" +
+    "姓名: " + user.name + "<br>" +
+    "年龄: " + user.age + "<br>" +
+    "城市: " + user.city
+  );
+});`,
+        showDemo: true,
       },
     ],
     version: '1.2.3',
@@ -337,9 +490,28 @@ export const coreApiItems: ApiItem[] = [
     returnValue: 'jQuery',
     examples: [
       {
-        title: '创建插件',
-        code: `jQuery.fn.extend({\n  check: function() {\n    return this.each(function() {\n      this.checked = true;\n    });\n  },\n  uncheck: function() {\n    return this.each(function() {\n      this.checked = false;\n    });\n  }\n});`,
-        description: '为 jQuery 添加 check 和 uncheck 方法',
+        title: '创建插件方法',
+        description: '为 jQuery 添加自定义方法',
+        html: `<div class="demo-box">
+  <p id="plugin-text">这段文字将被自定义插件处理</p>
+  <button id="btn-plugin">使用自定义插件</button>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+#plugin-text { padding: 15px; background: #fff3cd; border-radius: 8px; margin-bottom: 10px; }
+.demo-box button { padding: 8px 16px; background: #ffc107; color: #333; border: none; cursor: pointer; }
+.highlight-plugin { background: #d4edda !important; border: 2px solid #28a745 !important; padding: 15px !important; }`,
+        code: `// 创建自定义插件
+jQuery.fn.highlight = function(color) {
+  $(this).css("background", color || "#d4edda")
+    .css("transition", "all 0.3s")
+    .css("border-radius", "8px");
+  return this;
+};
+
+$("#btn-plugin").click(function() {
+  $("#plugin-text").highlight("#d4edda").text("插件已执行！");
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -361,8 +533,28 @@ export const coreApiItems: ApiItem[] = [
     examples: [
       {
         title: '合并对象',
-        code: `var settings = { validate: false, limit: 5, name: "foo" };\nvar options = { validate: true, name: "bar" };\n$.extend(settings, options);\n// settings = { validate: true, limit: 5, name: "bar" }`,
-        description: '合并两个对象，后者的属性会覆盖前者',
+        description: '使用 $.extend 合并两个对象',
+        html: `<div class="demo-box">
+  <p id="obj1">默认配置</p>
+  <p id="obj2">自定义配置</p>
+  <p id="obj-result"></p>
+  <button id="btn-merge">合并对象</button>
+</div>`,
+        css: `.demo-box { padding: 20px; border: 1px solid #ddd; }
+.demo-box p { padding: 8px; margin: 5px 0; background: #f8f9fa; border-radius: 4px; font-family: monospace; }
+#obj-result { color: #28a745; font-weight: bold; }
+.demo-box button { padding: 8px 16px; background: #28a745; color: white; border: none; cursor: pointer; margin-top: 10px; }`,
+        code: `var defaults = { validate: false, limit: 5, name: "默认", theme: "light" };
+var options = { validate: true, name: "自定义" };
+
+$("#obj1").text(JSON.stringify(defaults));
+$("#obj2").text(JSON.stringify(options));
+
+$("#btn-merge").click(function() {
+  var settings = $.extend({}, defaults, options);
+  $("#obj-result").text("合并结果: " + JSON.stringify(settings));
+});`,
+        showDemo: true,
       },
     ],
     version: '1.0',

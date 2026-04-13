@@ -21,8 +21,13 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: 'DOM 就绪后执行',
-        code: `$(document).ready(function() {\n  // 在这里编写代码\n  $("p").text("DOM is ready!");\n});`,
-        description: '在 DOM 完全加载后修改段落文本',
+        code: `$('#ready-msg').text('DOM 已就绪！').css({color: '#00a896', fontWeight: 'bold'});`,
+        html: `<div class="demo-box">
+  <p id="ready-msg" style="padding: 15px; background: #f5f5f5; border-radius: 4px; color: #999;">等待 DOM 就绪...</p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '在 DOM 完全加载后执行代码',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -46,13 +51,39 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: '绑定点击事件',
-        code: `$("p").on("click", function() {\n  console.log($(this).text());\n});`,
-        description: '为所有 p 元素绑定点击事件',
+        code: `$('#on-btn').on('click', function() {
+  $('#on-msg').text('点击时间: ' + new Date().toLocaleTimeString()).css('color', '#00a896');
+});`,
+        html: `<div class="demo-box">
+  <p id="on-msg" style="padding: 10px; background: #f5f5f5; border-radius: 4px; color: #999;">点击按钮查看效果</p>
+  <button id="on-btn" style="background: #00a896; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-top: 8px;">点击我</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '为元素绑定点击事件',
+        showDemo: true,
       },
       {
         title: '事件委派',
-        code: `$("ul").on("click", "li", function() {\n  console.log("点击了: " + $(this).text());\n});`,
-        description: '通过事件委派为 ul 下的 li 元素绑定点击事件',
+        code: `$('#on-list').on('click', 'li', function() {
+  $(this).toggleClass('selected');
+  $('#on-delegate-msg').text('点击了: ' + $(this).text());
+});
+$('#on-add-btn').on('click', function() {
+  var count = $('#on-list li').length + 1;
+  $('#on-list').append('<li style="padding:8px 12px;margin:4px 0;background:#f5f5f5;border-radius:4px;cursor:pointer;">动态项 ' + count + '</li>');
+});`,
+        html: `<div class="demo-box">
+  <ul id="on-list" style="list-style:none;padding:0;">
+    <li style="padding:8px 12px;margin:4px 0;background:#f5f5f5;border-radius:4px;cursor:pointer;">列表项 1</li>
+    <li style="padding:8px 12px;margin:4px 0;background:#f5f5f5;border-radius:4px;cursor:pointer;">列表项 2</li>
+  </ul>
+  <button id="on-add-btn" style="background:#6c757d;color:white;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;margin-top:8px;">添加动态项</button>
+  <p id="on-delegate-msg" style="margin-top:8px;color:#999;font-size:13px;">点击列表项查看效果</p>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+#on-list li.selected { background: #00a896 !important; color: white; }`,
+        description: '通过事件委派绑定事件（动态元素也能响应）',
+        showDemo: true,
       },
     ],
     version: '1.7+',
@@ -71,6 +102,27 @@ export const eventsApiItems: ApiItem[] = [
       { name: 'handler', type: 'Function', optional: true, description: '要移除的函数' },
     ],
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '移除事件绑定',
+        code: `var clickHandler = function() {
+  $('#off-msg').text('按钮被点击了！').css('color', '#00a896');
+};
+$('#off-bind-btn').on('click', clickHandler);
+$('#off-remove-btn').on('click', function() {
+  $('#off-bind-btn').off('click', clickHandler);
+  $('#off-msg').text('点击事件已移除，再点击按钮无效').css('color', 'red');
+});`,
+        html: `<div class="demo-box">
+  <p id="off-msg" style="padding:10px;background:#f5f5f5;border-radius:4px;color:#999;margin-bottom:10px;">先点击左侧按钮，再点击右侧移除</p>
+  <button id="off-bind-btn" style="background:#00a896;color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">点击触发</button>
+  <button id="off-remove-btn" style="background:#ff6b6b;color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;margin-left:8px;">移除事件</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '移除元素上绑定的事件处理函数',
+        showDemo: true,
+      },
+    ],
     version: '1.7+',
   },
   {
@@ -100,6 +152,21 @@ export const eventsApiItems: ApiItem[] = [
     description: '为每个匹配元素的特定事件绑定一个一次性的事件处理函数。',
     syntax: '.one(events[, selector], [data], handler)',
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '一次性事件',
+        code: `$('#one-btn').one('click', function() {
+  $('#one-msg').text('事件已触发，再次点击不会响应！').css('color', '#00a896');
+});`,
+        html: `<div class="demo-box">
+  <p id="one-msg" style="padding:10px;background:#f5f5f5;border-radius:4px;color:#999;margin-bottom:10px;">点击按钮只能触发一次</p>
+  <button id="one-btn" style="background:#00a896;color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">点击我（仅一次）</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '绑定一次性事件处理函数',
+        showDemo: true,
+      },
+    ],
     version: '1.1',
   },
   {
@@ -118,8 +185,17 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: '触发自定义事件',
-        code: `$("button").on("myEvent", function(e, data) {\n  console.log(data);\n});\n$("button").trigger("myEvent", ["Hello"]);`,
+        code: `$('#trigger-btn').on('myEvent', function(e, data) {
+  $('#trigger-msg').text('自定义事件触发，数据: ' + data).css('color', '#00a896');
+});
+$('#trigger-btn').trigger('myEvent', 'Hello jQuery!');`,
+        html: `<div class="demo-box">
+  <p id="trigger-msg" style="padding:10px;background:#f5f5f5;border-radius:4px;color:#999;margin-bottom:10px;">点击按钮触发自定义事件</p>
+  <button id="trigger-btn" style="background:#00a896;color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">触发 myEvent</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
         description: '绑定并触发一个自定义事件',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -164,8 +240,23 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: '悬停效果',
-        code: `$("li").hover(\n  function() { $(this).addClass("hover"); },\n  function() { $(this).removeClass("hover"); }\n);`,
-        description: '鼠标移入添加类，移出移除类',
+        code: `$('#hover-box').hover(
+  function() {
+    $(this).css({background: '#00a896', color: 'white'});
+    $('#hover-msg').text('mouseenter 触发').css('color', '#00a896');
+  },
+  function() {
+    $(this).css({background: '#f5f5f5', color: '#333'});
+    $('#hover-msg').text('mouseleave 触发').css('color', 'red');
+  }
+);`,
+        html: `<div class="demo-box">
+  <div id="hover-box" style="padding:30px;background:#f5f5f5;border:2px solid #ddd;border-radius:8px;text-align:center;transition:all 0.3s;cursor:pointer;">把鼠标移到这里</div>
+  <p id="hover-msg" style="margin-top:10px;color:#999;">鼠标移入/移出上方区域</p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '鼠标移入移出效果',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -186,8 +277,20 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: '绑定点击事件',
-        code: `$("button").click(function() {\n  $("p").slideToggle();\n});`,
-        description: '点击按钮时切换段落的显示/隐藏',
+        code: `var count = 0;
+$('#click-btn').click(function() {
+  count++;
+  $('#click-target').slideToggle(300);
+  $('#click-msg').text('已点击 ' + count + ' 次').css('color', '#00a896');
+});`,
+        html: `<div class="demo-box">
+  <p id="click-target" style="padding:15px;background:#e3f2fd;border-radius:4px;margin-bottom:10px;">我会显示/隐藏</p>
+  <button id="click-btn" style="background:#00a896;color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">点击切换</button>
+  <p id="click-msg" style="margin-top:10px;color:#999;font-size:13px;"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '点击按钮切换元素显示/隐藏',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -201,6 +304,23 @@ export const eventsApiItems: ApiItem[] = [
     description: '触发每一个匹配元素的 dblclick 事件，或绑定一个双击事件处理函数。',
     syntax: '.dblclick(handler) / .dblclick()',
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '双击事件',
+        code: `$('#dblclick-box').dblclick(function() {
+  $(this).toggleClass('dbl-active');
+  $('#dblclick-msg').text('双击触发！').css('color', '#00a896');
+});`,
+        html: `<div class="demo-box">
+  <div id="dblclick-box" style="padding:20px;background:#f5f5f5;border:2px solid #ddd;border-radius:8px;text-align:center;cursor:pointer;transition:all 0.3s;">双击我</div>
+  <p id="dblclick-msg" style="margin-top:10px;color:#999;font-size:13px;"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.dbl-active { background: #00a896 !important; color: white !important; border-color: #008c7d !important; }`,
+        description: '双击元素切换样式',
+        showDemo: true,
+      },
+    ],
     version: '1.0',
   },
   {
@@ -212,6 +332,25 @@ export const eventsApiItems: ApiItem[] = [
     description: '当鼠标指针移动到元素上方，并按下鼠标按键时触发。',
     syntax: '.mousedown(handler)',
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '鼠标按下事件',
+        code: `$('#mousedown-box').mousedown(function() {
+  $(this).css('background', '#00a896');
+  $('#mousedown-msg').text('鼠标按下了').css('color', '#00a896');
+}).mouseup(function() {
+  $(this).css('background', '#f5f5f5');
+  $('#mousedown-msg').text('鼠标释放了').css('color', '#999');
+});`,
+        html: `<div class="demo-box">
+  <div id="mousedown-box" style="padding:20px;background:#f5f5f5;border:2px solid #ddd;border-radius:8px;text-align:center;cursor:pointer;transition:background 0.2s;">按住鼠标不放</div>
+  <p id="mousedown-msg" style="margin-top:10px;color:#999;font-size:13px;"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '鼠标按下/释放事件',
+        showDemo: true,
+      },
+    ],
     version: '1.0',
   },
   {
@@ -245,6 +384,24 @@ export const eventsApiItems: ApiItem[] = [
     description: '当鼠标指针在指定的元素中移动时触发。',
     syntax: '.mousemove(handler)',
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '跟踪鼠标位置',
+        code: `$('#mousemove-box').mousemove(function(e) {
+  var offset = $(this).offset();
+  var x = e.pageX - offset.left;
+  var y = e.pageY - offset.top;
+  $('#mousemove-msg').text('X: ' + Math.round(x) + ', Y: ' + Math.round(y));
+});`,
+        html: `<div class="demo-box">
+  <div id="mousemove-box" style="padding:30px;background:#f5f5f5;border:2px solid #ddd;border-radius:8px;text-align:center;">在区域内移动鼠标</div>
+  <p id="mousemove-msg" style="margin-top:10px;color:#666;font-family:monospace;font-size:13px;"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '跟踪鼠标在元素内的位置',
+        showDemo: true,
+      },
+    ],
     version: '1.0',
   },
   {
@@ -293,8 +450,20 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: '键盘按下事件',
-        code: `$(window).keydown(function(event) {\n  if (event.keyCode === 13) {\n    console.log("回车键被按下");\n  }\n});`,
-        description: '监听回车键按下事件',
+        code: `$('#keydown-input').keydown(function(e) {
+  var keyName = e.key || String.fromCharCode(e.keyCode);
+  $('#keydown-msg').text('按键: ' + keyName + ' (keyCode: ' + e.keyCode + ')').css('color', '#00a896');
+  if (e.keyCode === 13) {
+    $('#keydown-msg').text('回车键被按下！').css('color', 'red');
+  }
+});`,
+        html: `<div class="demo-box">
+  <input id="keydown-input" type="text" placeholder="在这里按键..." style="padding:8px 12px;width:200px;border:2px solid #ddd;border-radius:4px;">
+  <p id="keydown-msg" style="margin-top:10px;color:#999;font-size:13px;">按键信息将显示在这里</p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '监听键盘按键事件',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -331,6 +500,28 @@ export const eventsApiItems: ApiItem[] = [
     description: '当元素失去焦点时触发。',
     syntax: '.blur(handler) / .blur()',
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '失去焦点事件',
+        code: `$('#blur-input').blur(function() {
+  var val = $(this).val();
+  if (val === '') {
+    $('#blur-msg').text('请输入内容！').css('color', 'red');
+    $(this).css('border-color', 'red');
+  } else {
+    $('#blur-msg').text('输入有效: ' + val).css('color', '#00a896');
+    $(this).css('border-color', '#00a896');
+  }
+});`,
+        html: `<div class="demo-box">
+  <input id="blur-input" type="text" placeholder="输入后点击其他地方..." style="padding:8px 12px;width:200px;border:2px solid #ddd;border-radius:4px;outline:none;">
+  <p id="blur-msg" style="margin-top:10px;color:#999;font-size:13px;"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '输入框失去焦点时验证',
+        showDemo: true,
+      },
+    ],
     version: '1.0',
   },
   {
@@ -345,8 +536,22 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: '监听 select 变化',
-        code: `$("select").change(function() {\n  var str = "";\n  $("select option:selected").each(function() {\n    str += $(this).text() + " ";\n  });\n  $("div").text(str);\n});`,
-        description: '监听下拉框选项变化并显示选中的值',
+        code: `$('#change-select').change(function() {
+  var selected = $('#change-select option:selected').text();
+  $('#change-msg').text('你选择了: ' + selected).css('color', '#00a896');
+});`,
+        html: `<div class="demo-box">
+  <select id="change-select" style="padding:8px;width:150px;border:2px solid #ddd;border-radius:4px;">
+    <option value="">请选择</option>
+    <option value="apple">苹果</option>
+    <option value="banana">香蕉</option>
+    <option value="orange">橙子</option>
+  </select>
+  <p id="change-msg" style="margin-top:10px;color:#999;font-size:13px;">选择一项查看变化</p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '监听下拉框选项变化',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -360,6 +565,25 @@ export const eventsApiItems: ApiItem[] = [
     description: '当元素获得焦点时触发。',
     syntax: '.focus(handler) / .focus()',
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '获得焦点事件',
+        code: `$('#focus-input').focus(function() {
+  $(this).css({'border-color': '#00a896', 'box-shadow': '0 0 5px rgba(0,168,150,0.3)'});
+  $('#focus-msg').text('输入框获得焦点').css('color', '#00a896');
+}).blur(function() {
+  $(this).css({'border-color': '#ddd', 'box-shadow': 'none'});
+  $('#focus-msg').text('输入框失去焦点');
+});`,
+        html: `<div class="demo-box">
+  <input id="focus-input" type="text" placeholder="点击输入框获得焦点..." style="padding:8px 12px;width:200px;border:2px solid #ddd;border-radius:4px;outline:none;transition:all 0.3s;">
+  <p id="focus-msg" style="margin-top:10px;color:#999;font-size:13px;"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '输入框获得/失去焦点效果',
+        showDemo: true,
+      },
+    ],
     version: '1.0',
   },
   {
@@ -393,6 +617,21 @@ export const eventsApiItems: ApiItem[] = [
     description: '当用户选中 textarea 或 input[type=text] 中的文本时触发。',
     syntax: '.select(handler)',
     returnValue: 'jQuery',
+    examples: [
+      {
+        title: '文本选中事件',
+        code: `$('#select-input').select(function() {
+  $('#select-msg').text('文本被选中了！').css('color', '#00a896');
+});`,
+        html: `<div class="demo-box">
+  <input id="select-input" type="text" value="选中这段文字试试" style="padding:8px 12px;width:200px;border:2px solid #ddd;border-radius:4px;">
+  <p id="select-msg" style="margin-top:10px;color:#999;font-size:13px;">选中输入框中的文字</p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '选中文本时触发事件',
+        showDemo: true,
+      },
+    ],
     version: '1.0',
   },
   {
@@ -407,8 +646,25 @@ export const eventsApiItems: ApiItem[] = [
     examples: [
       {
         title: '阻止表单提交',
-        code: `$("form").submit(function(event) {\n  event.preventDefault();\n  console.log("表单提交被阻止");\n});`,
-        description: '阻止表单的默认提交行为',
+        code: `$('#demo-form').submit(function(event) {
+  event.preventDefault();
+  var val = $('#form-input').val();
+  if (val.trim() === '') {
+    $('#submit-msg').text('请输入内容！').css('color', 'red');
+  } else {
+    $('#submit-msg').text('提交被阻止，但数据有效: ' + val).css('color', '#00a896');
+  }
+});`,
+        html: `<div class="demo-box">
+  <form id="demo-form" style="padding:15px;background:#f5f5f5;border-radius:4px;">
+    <input id="form-input" type="text" placeholder="输入内容..." style="padding:8px 12px;border:1px solid #ddd;border-radius:4px;margin-right:8px;">
+    <button type="submit" style="background:#00a896;color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">提交</button>
+  </form>
+  <p id="submit-msg" style="margin-top:10px;color:#999;font-size:13px;"></p>
+</div>`,
+        css: `.demo-box { padding: 20px; }`,
+        description: '阻止表单的默认提交行为并验证',
+        showDemo: true,
       },
     ],
     version: '1.0',

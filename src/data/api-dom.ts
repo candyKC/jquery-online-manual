@@ -21,8 +21,22 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '追加内容',
-        code: `$("p").append("<b>Hello</b>");`,
-        description: '向所有 p 元素内部追加一个加粗文本',
+        code: `$('#append-target').append('<span style="color: #00a896; margin-left: 8px;">✓ 已追加</span>');
+$('#append-msg').text('内容已追加到段落末尾').css('color', 'green');`,
+        html: `<div class="demo-box">
+  <p id="append-target" style="padding: 10px; background: #f5f5f5; border-radius: 4px;">这是一个段落 →</p>
+  <p id="append-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="append-btn">追加内容</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box button { 
+  background: #00a896; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #008c7d; }`,
+        description: '向元素内部追加 HTML 内容',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -42,8 +56,22 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '追加到指定元素',
-        code: `$("<span>World!</span>").appendTo("p");`,
-        description: '创建一个 span 元素并追加到所有 p 元素中',
+        code: `$('<span style="color: #00a896; font-weight: bold;"> 新元素!</span>').appendTo('#appendto-target');
+$('#appendto-msg').text('新元素已追加').css('color', 'green');`,
+        html: `<div class="demo-box">
+  <p id="appendto-target" style="padding: 10px; background: #f5f5f5; border-radius: 4px;">目标段落</p>
+  <p id="appendto-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="appendto-btn">创建并追加元素</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box button { 
+  background: #00a896; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #008c7d; }`,
+        description: '创建新元素并追加到目标元素',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -63,8 +91,22 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '前置内容',
-        code: `$("p").prepend("<b>Hello</b>");`,
-        description: '向所有 p 元素内部的前端插入内容',
+        code: `$('#prepend-target').prepend('<span style="color: #00a896; margin-right: 8px;">✓ 已前置</span>');
+$('#prepend-msg').text('内容已前置到段落开头').css('color', 'green');`,
+        html: `<div class="demo-box">
+  <p id="prepend-target" style="padding: 10px; background: #f5f5f5; border-radius: 4px;">← 这是一个段落</p>
+  <p id="prepend-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="prepend-btn">前置内容</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box button { 
+  background: #00a896; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #008c7d; }`,
+        description: '向元素内部前置 HTML 内容',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -99,8 +141,22 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '在元素后插入',
-        code: `$("p").after("<b>Hello</b>");`,
-        description: '在每个 p 元素后面插入内容',
+        code: `$('#after-target').after('<div style="margin: 8px 0; padding: 8px; background: #e8f5e9; border-radius: 4px; color: #4caf50;">✓ 在后面插入的内容</div>');
+$('#after-msg').text('内容已插入到目标元素后面').css('color', 'green');`,
+        html: `<div class="demo-box">
+  <p id="after-target" style="padding: 10px; background: #f5f5f5; border-radius: 4px;">目标元素</p>
+  <p id="after-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="after-btn">在后面插入</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box button { 
+  background: #00a896; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #008c7d; }`,
+        description: '在元素后面插入内容',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -163,8 +219,23 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '用 HTML 包裹',
-        code: `$("p").wrap("<div class='wrapper'></div>");`,
-        description: '用 div 元素包裹所有 p 元素',
+        code: `$('#wrap-target').wrap('<div class="wrapper-box" style="border: 2px dashed #00a896; padding: 10px; border-radius: 8px; margin: 8px 0;"></div>');
+$('#wrap-msg').text('元素已被包裹').css('color', 'green');`,
+        html: `<div class="demo-box">
+  <p id="wrap-target" style="padding: 10px; background: #f5f5f5; border-radius: 4px;">要被包裹的元素</p>
+  <p id="wrap-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="wrap-btn">包裹元素</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box .wrapper-box { background: #e0f7fa; }
+.demo-box button { 
+  background: #00a896; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #008c7d; }`,
+        description: '用 HTML 结构包裹元素',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -247,8 +318,26 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '清空内容',
-        code: `$("p").empty();`,
-        description: '清空所有 p 元素的子节点和文本内容',
+        code: `$('#empty-target').empty();
+$('#empty-msg').text('元素内容已清空').css('color', 'red');`,
+        html: `<div class="demo-box">
+  <div id="empty-target" style="padding: 15px; background: #f5f5f5; border-radius: 4px; min-height: 50px;">
+    <b>加粗文本</b>
+    <span style="color: #00a896;"> 彩色文本</span>
+    <p>嵌套段落</p>
+  </div>
+  <p id="empty-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="empty-btn">清空内容</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box button { 
+  background: #ff6b6b; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #ff5252; }`,
+        description: '清空元素的所有子节点',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -268,8 +357,24 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '移除元素',
-        code: `$("p").remove(".special");`,
-        description: '移除所有带有 special 类的 p 元素',
+        code: `$('#remove-target').remove();
+$('#remove-msg').text('元素已从 DOM 中移除').css('color', 'red');`,
+        html: `<div class="demo-box">
+  <div id="remove-target" style="padding: 15px; background: #fff3cd; border: 2px solid #ffc107; border-radius: 4px;">
+    这个元素将被移除
+  </div>
+  <p id="remove-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="remove-btn">移除元素</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box button { 
+  background: #ff6b6b; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #ff5252; }`,
+        description: '从 DOM 中移除元素',
+        showDemo: true,
       },
     ],
     version: '1.0',
@@ -302,8 +407,28 @@ export const domApiItems: ApiItem[] = [
     examples: [
       {
         title: '克隆元素',
-        code: `$("b").clone().prependTo("p");`,
-        description: '克隆所有 b 元素并插入到每个 p 元素的前面',
+        code: `var $clone = $('#clone-source').clone();
+$clone.attr('id', 'clone-target').css('background', '#e3f2fd');
+$('#clone-container').append($clone);
+$('#clone-msg').text('元素已克隆').css('color', 'green');`,
+        html: `<div class="demo-box">
+  <div id="clone-container">
+    <div id="clone-source" style="padding: 10px; background: #fff3cd; border-radius: 4px; margin-bottom: 8px;">
+      原始元素
+    </div>
+  </div>
+  <p id="clone-msg" style="margin-top: 10px; color: #666;"></p>
+  <button id="clone-btn">克隆元素</button>
+</div>`,
+        css: `.demo-box { padding: 20px; }
+.demo-box button { 
+  background: #00a896; color: white; border: none; 
+  padding: 8px 16px; border-radius: 4px; cursor: pointer;
+  margin-top: 10px;
+}
+.demo-box button:hover { background: #008c7d; }`,
+        description: '克隆元素并添加到容器',
+        showDemo: true,
       },
     ],
     version: '1.0',
