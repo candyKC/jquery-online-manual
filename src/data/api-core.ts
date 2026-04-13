@@ -1,0 +1,392 @@
+/**
+ * API 数据文件 - 核心模块
+ * 包含 jQuery 核心（Core）相关的所有 API 方法
+ */
+import type { ApiItem } from '@/types';
+
+export const coreApiItems: ApiItem[] = [
+  // ==================== jQuery 核心函数 ====================
+  {
+    id: 'jquery-sel-context',
+    name: 'jQuery([sel,[context]])',
+    title: 'jQuery (selector, [context])',
+    categoryId: 'core',
+    parentCategoryId: 'core-function',
+    description: '接收一个 CSS 选择器字符串，返回一个包含匹配的 DOM 元素的 jQuery 对象。',
+    syntax: 'jQuery(selector, [context])',
+    parameters: [
+      { name: 'selector', type: 'String', description: '包含选择器表达式的字符串' },
+      { name: 'context', type: 'Element, jQuery', optional: true, description: '作为待查找的 DOM 元素集、文档或 jQuery 对象' },
+    ],
+    returnValue: 'jQuery',
+    examples: [
+      {
+        title: '查找所有 p 元素',
+        code: `$("p").css("color", "red");`,
+        description: '将所有 p 元素的字体颜色设为红色',
+      },
+      {
+        title: '在特定上下文中查找',
+        code: `$("div.foo").find("p.bar");\n// 等同于\n$("p.bar", $("div.foo")[0]);`,
+        description: '在 div.foo 元素内查找 p.bar 元素',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'jquery-html-ownerdoc',
+    name: 'jQuery(html,[ownerDoc])',
+    title: 'jQuery (html, [ownerDocument])',
+    categoryId: 'core',
+    parentCategoryId: 'core-function',
+    description: '根据提供的原始 HTML 标记字符串，动态创建由 jQuery 对象包装的 DOM 元素。',
+    syntax: 'jQuery(html, [ownerDocument])',
+    parameters: [
+      { name: 'html', type: 'String', description: '用于动态创建 DOM 元素的 HTML 字符串' },
+      { name: 'ownerDocument', type: 'Document', optional: true, description: '新创建的 DOM 元素所在的文档' },
+    ],
+    returnValue: 'jQuery',
+    examples: [
+      {
+        title: '动态创建元素',
+        code: `$("<div><p>Hello</p></div>").appendTo("body");`,
+        description: '将包含段落的 div 元素追加到 body 中',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'jquery-callback',
+    name: 'jQuery(callback)',
+    title: 'jQuery (callback)',
+    categoryId: 'core',
+    parentCategoryId: 'core-function',
+    description: '当 DOM 完全加载后执行指定的函数。这是 $(document).ready() 的简写形式。',
+    syntax: 'jQuery(callback)',
+    parameters: [
+      { name: 'callback', type: 'Function', description: '当 DOM 加载完毕后要执行的函数' },
+    ],
+    returnValue: 'jQuery',
+    examples: [
+      {
+        title: 'DOM 就绪后执行',
+        code: `$(function() {\n  // DOM 加载完毕后执行的代码\n  console.log("Document is ready!");\n});`,
+        description: '当 DOM 完全加载后，在控制台输出提示信息',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'jquery-holdready',
+    name: 'jQuery.holdReady(hold)',
+    title: 'jQuery.holdReady(hold)',
+    categoryId: 'core',
+    parentCategoryId: 'core-function',
+    description: '暂停或恢复 ready 事件的执行。通常用于在 ready 事件触发前动态加载额外的脚本。',
+    syntax: 'jQuery.holdReady(hold)',
+    parameters: [
+      { name: 'hold', type: 'Boolean', description: '指示是否暂停 ready 事件执行' },
+    ],
+    returnValue: 'undefined',
+    examples: [
+      {
+        title: '延迟 ready 事件',
+        code: `$.holdReady(true);\n$.getScript("myplugin.js", function() {\n  $.holdReady(false);\n});`,
+        description: '在加载 myplugin.js 完成之前暂停 ready 事件的执行',
+      },
+    ],
+    version: '1.6+',
+  },
+  // ==================== jQuery 对象访问 ====================
+  {
+    id: 'each-callback',
+    name: 'each(callback)',
+    title: 'each(callback)',
+    categoryId: 'core',
+    parentCategoryId: 'core-access',
+    description: '以每一个匹配的元素作为上下文来执行一个函数。每次执行传递给回调函数的 index 值从 0 开始。',
+    syntax: '.each(function(index, Element))',
+    parameters: [
+      { name: 'function(index, Element)', type: 'Function', description: '为每个匹配元素执行的函数，接收元素索引和 DOM 元素作为参数' },
+    ],
+    returnValue: 'jQuery',
+    examples: [
+      {
+        title: '遍历所有 img 元素',
+        code: `$("img").each(function(i) {\n  this.alt = "这是第 " + (i + 1) + " 张图片";\n});`,
+        description: '为所有图片元素设置不同的 alt 文本',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'size',
+    name: 'size()',
+    title: 'size()',
+    categoryId: 'core',
+    parentCategoryId: 'core-access',
+    description: 'jQuery 对象中元素的个数。此方法已被废弃，建议使用 .length 属性代替。',
+    syntax: '.size()',
+    returnValue: 'Number',
+    deprecated: true,
+    deprecatedNote: '从 jQuery 1.8 开始废弃，请使用 .length 属性代替',
+    examples: [
+      {
+        title: '计算元素个数',
+        code: `$(document.body).click(function() {\n  $(this).after("<div>" + $("div").size() + " 个 div</div>");\n});`,
+        description: '点击 body 后显示当前 div 元素的数量',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'length',
+    name: 'length',
+    title: 'length',
+    categoryId: 'core',
+    parentCategoryId: 'core-access',
+    description: 'jQuery 对象中元素的个数。',
+    syntax: '.length',
+    returnValue: 'Number',
+    examples: [
+      {
+        title: '统计元素数量',
+        code: `console.log($("div").length);`,
+        description: '在控制台输出 div 元素的数量',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'selector',
+    name: 'selector',
+    title: 'selector',
+    categoryId: 'core',
+    parentCategoryId: 'core-access',
+    description: '返回传给 jQuery() 的原始选择器。此属性已被废弃。',
+    syntax: '.selector',
+    returnValue: 'String',
+    deprecated: true,
+    deprecatedNote: '从 jQuery 1.7 开始废弃，不再推荐使用',
+    version: '1.0',
+  },
+  {
+    id: 'context',
+    name: 'context',
+    title: 'context',
+    categoryId: 'core',
+    parentCategoryId: 'core-access',
+    description: '返回传给 jQuery() 的原始 DOM 节点。此属性已被废弃。',
+    syntax: '.context',
+    returnValue: 'Element',
+    deprecated: true,
+    deprecatedNote: '从 jQuery 1.10 开始废弃',
+    version: '1.0',
+  },
+  {
+    id: 'get-index',
+    name: 'get([index])',
+    title: 'get([index])',
+    categoryId: 'core',
+    parentCategoryId: 'core-access',
+    description: '通过 jQuery 对象获取对应的 DOM 元素。传入 index 参数则返回指定位置的元素，不传则返回包含所有元素的数组。',
+    syntax: '.get([index])',
+    parameters: [
+      { name: 'index', type: 'Number', optional: true, description: '从 0 开始的整数，表示元素的位置' },
+    ],
+    returnValue: 'Element, Array',
+    examples: [
+      {
+        title: '获取指定元素',
+        code: `console.log($("img").get(0));`,
+        description: '获取第一个 img 元素',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'index-selector',
+    name: 'index([selector|element])',
+    title: 'index([selector|element])',
+    categoryId: 'core',
+    parentCategoryId: 'core-access',
+    description: '从匹配的元素中搜索给定元素的索引值，从 0 开始计数。',
+    syntax: '.index([selector|element])',
+    parameters: [
+      { name: 'selector', type: 'Selector', optional: true, description: '一个选择器或 DOM 元素，用来匹配元素' },
+    ],
+    returnValue: 'Number',
+    examples: [
+      {
+        title: '获取元素索引',
+        code: `var listItem = $("#bar");\n$("li").index(listItem);`,
+        description: '获取 id 为 bar 的 li 元素在同辈中的索引',
+      },
+    ],
+    version: '1.0',
+  },
+  // ==================== 数据缓存 ====================
+  {
+    id: 'data-key-value',
+    name: 'data([key],[value])',
+    title: 'data([key],[value])',
+    categoryId: 'core',
+    parentCategoryId: 'core-data',
+    description: '在元素上存放数据，也可以取出数据。如果传入的是 key-value 对，则设置数据；如果只传入 key，则读取数据。',
+    syntax: '.data([key],[value])',
+    parameters: [
+      { name: 'key', type: 'String', optional: true, description: '存储的数据名' },
+      { name: 'value', type: 'Object', optional: true, description: '要存储的数据值' },
+    ],
+    returnValue: 'jQuery, Object',
+    examples: [
+      {
+        title: '存储和读取数据',
+        code: `$("div").data("greeting", "Hello World");\nconsole.log($("div").data("greeting"));`,
+        description: '在 div 上存储数据并读取',
+      },
+    ],
+    version: '1.2.3',
+  },
+  {
+    id: 'removeData-name',
+    name: 'removeData([name|list])',
+    title: 'removeData([name|list])',
+    categoryId: 'core',
+    parentCategoryId: 'core-data',
+    description: '在元素上移除先前存放的数据。可以移除一个或多个数据项。',
+    syntax: '.removeData([name|list])',
+    parameters: [
+      { name: 'name', type: 'String, Array', optional: true, description: '一个字符串或数组，表示要移除的数据名' },
+    ],
+    returnValue: 'jQuery',
+    version: '1.2.3',
+  },
+  {
+    id: 'jquery-data',
+    name: '$.data(ele,[key],[val])',
+    title: '$.data(element,[key],[value])',
+    categoryId: 'core',
+    parentCategoryId: 'core-data',
+    description: '在元素上存放或读取数据，返回对应的数据。',
+    syntax: 'jQuery.data(element,[key],[value])',
+    parameters: [
+      { name: 'element', type: 'Element', description: '要关联数据的 DOM 元素' },
+      { name: 'key', type: 'String', optional: true, description: '数据名' },
+      { name: 'value', type: 'Object', optional: true, description: '要存储的数据值' },
+    ],
+    returnValue: 'Any',
+    version: '1.2.3',
+  },
+  // ==================== 队列控制 ====================
+  {
+    id: 'queue-element',
+    name: 'queue(e,[q])',
+    title: 'queue(element,[queueName])',
+    categoryId: 'core',
+    parentCategoryId: 'core-queue',
+    description: '显示或操作在匹配元素上执行的函数队列。',
+    syntax: '.queue([queueName], queue)',
+    parameters: [
+      { name: 'queueName', type: 'String', optional: true, description: '队列名，默认为 fx（动画队列）' },
+      { name: 'queue', type: 'Array, Function', optional: true, description: '用于替换当前队列的函数数组，或一个添加到队列中的函数' },
+    ],
+    returnValue: 'jQuery',
+    version: '1.2',
+  },
+  {
+    id: 'dequeue-queuename',
+    name: 'dequeue([queueName])',
+    title: 'dequeue([queueName])',
+    categoryId: 'core',
+    parentCategoryId: 'core-queue',
+    description: '从队列最前端移除一个队列函数，并执行它。',
+    syntax: '.dequeue([queueName])',
+    parameters: [
+      { name: 'queueName', type: 'String', optional: true, description: '队列名，默认为 fx' },
+    ],
+    returnValue: 'jQuery',
+    version: '1.2',
+  },
+  {
+    id: 'clearQueue',
+    name: 'clearQueue([queueName])',
+    title: 'clearQueue([queueName])',
+    categoryId: 'core',
+    parentCategoryId: 'core-queue',
+    description: '清空对象上尚未执行的所有队列。',
+    syntax: '.clearQueue([queueName])',
+    parameters: [
+      { name: 'queueName', type: 'String', optional: true, description: '队列名，默认为 fx' },
+    ],
+    returnValue: 'jQuery',
+    version: '1.4',
+  },
+  // ==================== 插件机制 ====================
+  {
+    id: 'jquery-fn-extend',
+    name: 'jQuery.fn.extend(object)',
+    title: 'jQuery.fn.extend(object)',
+    categoryId: 'core',
+    parentCategoryId: 'core-plugin',
+    description: '扩展 jQuery 元素集来提供新的方法（通常用来制作插件）。',
+    syntax: 'jQuery.fn.extend(object)',
+    parameters: [
+      { name: 'object', type: 'Object', description: '用来合并到 jQuery 原型的对象' },
+    ],
+    returnValue: 'jQuery',
+    examples: [
+      {
+        title: '创建插件',
+        code: `jQuery.fn.extend({\n  check: function() {\n    return this.each(function() {\n      this.checked = true;\n    });\n  },\n  uncheck: function() {\n    return this.each(function() {\n      this.checked = false;\n    });\n  }\n});`,
+        description: '为 jQuery 添加 check 和 uncheck 方法',
+      },
+    ],
+    version: '1.0',
+  },
+  {
+    id: 'jquery-extend',
+    name: 'jQuery.extend(object)',
+    title: 'jQuery.extend(object)',
+    categoryId: 'core',
+    parentCategoryId: 'core-plugin',
+    description: '扩展 jQuery 对象本身。用来在 jQuery 命名空间上增加新函数。',
+    syntax: 'jQuery.extend([deep], target, [object1], [objectN])',
+    parameters: [
+      { name: 'deep', type: 'Boolean', optional: true, description: '如果设为 true，则递归合并（深拷贝）' },
+      { name: 'target', type: 'Object', description: '待扩展的对象' },
+      { name: 'object1', type: 'Object', optional: true, description: '要合并的对象 1' },
+    ],
+    returnValue: 'Object',
+    examples: [
+      {
+        title: '合并对象',
+        code: `var settings = { validate: false, limit: 5, name: "foo" };\nvar options = { validate: true, name: "bar" };\n$.extend(settings, options);\n// settings = { validate: true, limit: 5, name: "bar" }`,
+        description: '合并两个对象，后者的属性会覆盖前者',
+      },
+    ],
+    version: '1.0',
+  },
+  // ==================== 多库共存 ====================
+  {
+    id: 'jquery-noconflict',
+    name: 'jQuery.noConflict([ex])',
+    title: 'jQuery.noConflict([extreme])',
+    categoryId: 'core',
+    parentCategoryId: 'core-conflict',
+    description: '释放 jQuery 对 $ 变量的控制权，将 $ 的控制权让给第一个实现它的库。',
+    syntax: 'jQuery.noConflict([extreme])',
+    parameters: [
+      { name: 'extreme', type: 'Boolean', optional: true, description: '如果为 true，则同时释放 jQuery 变量的控制权' },
+    ],
+    returnValue: 'jQuery',
+    examples: [
+      {
+        title: '让出 $ 控制权',
+        code: `$.noConflict();\njQuery(document).ready(function($) {\n  // 代码中可以使用 $ 了\n  $("div").hide();\n});`,
+        description: '让出 $ 变量的控制权后，在 ready 回调中使用 $',
+      },
+    ],
+    version: '1.0',
+  },
+];

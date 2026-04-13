@@ -1,0 +1,67 @@
+/**
+ * 布局样式文件
+ * 定义整体页面布局结构
+ */
+
+/**
+ * 应用布局容器
+ * 使用 flex 布局，分为头部、侧边栏和主内容区
+ */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/**
+ * 主内容区
+ * 头部下方的区域，包含侧边栏和内容区
+ */
+.app-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - var(--header-height));
+}
+
+/**
+ * 内容区域
+ * 侧边栏右侧的滚动区域
+ */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--color-bg-page);
+}
+
+/**
+ * 内容容器
+ * 限制内容最大宽度，居中显示
+ */
+.content-container {
+  
+  margin: 0 auto;
+  min-height: 100%;
+}
+
+/**
+ * 页面标题
+ */
+.page-header {
+  margin-bottom: var(--spacing-xl);
+
+  &__title {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  &__desc {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+}

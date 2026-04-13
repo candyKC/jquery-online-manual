@@ -1,0 +1,184 @@
+/**
+ * API 详情内容样式文件
+ */
+
+.api-detail {
+  background-color: var(--color-bg-container);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-2xl);
+  margin-bottom: var(--spacing-xl);
+
+  /* ========== API 标题 ========== */
+  &__header {
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-base);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  &__title {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-base);
+    flex-wrap: wrap;
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 2px var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-family: var(--font-family-mono);
+  }
+
+  &__tag--version {
+    background-color: var(--color-primary-bg);
+    color: var(--color-primary);
+  }
+
+  &__tag--deprecated {
+    background-color: #fff2f0;
+    color: var(--color-danger);
+  }
+
+  /* ========== 描述 ========== */
+  &__desc {
+    font-size: var(--font-size-md);
+    color: var(--color-text-regular);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  /* ========== 章节 ========== */
+  &__section {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  &__section-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-base);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--color-primary);
+    display: inline-block;
+  }
+
+  /* ========== 语法说明 ========== */
+  &__syntax {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    background-color: var(--color-bg-code);
+    padding: var(--spacing-base);
+    border-radius: var(--radius-base);
+    color: var(--color-text-primary);
+    border-left: 4px solid var(--color-primary);
+    margin-bottom: var(--spacing-base);
+  }
+
+  /* ========== 参数表格 ========== */
+  &__params-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--spacing-base);
+
+    th,
+    td {
+      padding: var(--spacing-sm) var(--spacing-base);
+      text-align: left;
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    th {
+      background-color: var(--color-bg-code);
+      font-weight: 600;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+      white-space: nowrap;
+    }
+
+    td {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-regular);
+    }
+
+    /* 参数名 */
+    .param-name {
+      font-family: var(--font-family-mono);
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    /* 参数类型 */
+    .param-type {
+      font-family: var(--font-family-mono);
+      color: var(--code-color-keyword);
+      font-size: var(--font-size-xs);
+    }
+
+    /* 可选标记 */
+    .param-optional {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+      font-style: italic;
+    }
+  }
+
+  /* ========== 返回值 ========== */
+  &__return {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-sm) var(--spacing-base);
+    background-color: var(--color-bg-code);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--spacing-base);
+
+    .return-label {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .return-type {
+      font-family: var(--font-family-mono);
+      color: var(--code-color-keyword);
+    }
+  }
+
+  /* ========== 示例 ========== */
+  &__examples {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+  }
+
+  &__example {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  &__example-title {
+    padding: var(--spacing-sm) var(--spacing-base);
+    background-color: var(--color-bg-code);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__example-desc {
+    padding: var(--spacing-sm) var(--spacing-base);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+    background-color: #fafbfc;
+  }
+}

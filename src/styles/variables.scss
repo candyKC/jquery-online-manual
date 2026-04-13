@@ -1,0 +1,95 @@
+/**
+ * CSS 变量定义文件
+ * 统一管理全局颜色、字体、间距等变量
+ */
+
+:root {
+  /* ========== 主题色 ========== */
+  --color-primary: #0769ad;
+  --color-primary-light: #0e8ce6;
+  --color-primary-dark: #054f82;
+  --color-primary-bg: #e8f4fd;
+
+  /* ========== 功能色 ========== */
+  --color-success: #52c41a;
+  --color-warning: #faad14;
+  --color-danger: #ff4d4f;
+  --color-info: #1890ff;
+
+  /* ========== 中性色 ========== */
+  --color-text-primary: #1d2129;
+  --color-text-regular: #4e5969;
+  --color-text-secondary: #86909c;
+  --color-text-disabled: #c9cdd4;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #e5e6eb;
+  --color-border-light: #f2f3f5;
+  --color-divider: #e5e6eb;
+
+  /* ========== 背景色 ========== */
+  --color-bg-page: #f7f8fa;
+  --color-bg-container: #ffffff;
+  --color-bg-sidebar: #1d2129;
+  --color-bg-sidebar-hover: #2a3142;
+  --color-bg-sidebar-active: #0e8ce6;
+  --color-bg-header: #ffffff;
+  --color-bg-code: #f5f7fa;
+
+  /* ========== 字体 ========== */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 28px;
+
+  /* ========== 间距 ========== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-base: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  /* ========== 圆角 ========== */
+  --radius-sm: 4px;
+  --radius-base: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* ========== 阴影 ========== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-base: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-header: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  /* ========== 布局 ========== */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 0px;
+  --header-height: 56px;
+  --content-max-width: 960px;
+  --content-padding: 24px;
+
+  /* ========== 过渡 ========== */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.35s ease;
+
+  /* ========== 代码高亮色 ========== */
+  --code-color-keyword: #c678dd;
+  --code-color-string: #98c379;
+  --code-color-number: #d19a66;
+  --code-color-function: #61afef;
+  --code-color-comment: #5c6370;
+  --code-color-property: #e06c75;
+  --code-color-operator: #56b6c2;
+}

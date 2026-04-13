@@ -1,0 +1,84 @@
+/**
+ * 头部组件样式文件
+ */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 var(--spacing-xl);
+  background-color: var(--color-bg-header);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-header);
+  z-index: 100;
+  flex-shrink: 0;
+
+  /* ========== 左侧 Logo 区域 ========== */
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-primary);
+    font-weight: 700;
+    font-size: var(--font-size-xl);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+
+    &:hover {
+      opacity: 0.85;
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  &__logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  &__logo-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+  }
+
+  &__logo-subtitle {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
+
+  /* ========== 中间搜索区域 ========== */
+  &__center {
+    flex: 1;
+    max-width: 420px;
+    margin: 0 var(--spacing-xl);
+  }
+
+  /* ========== 右侧操作区域 ========== */
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-base);
+  }
+
+  &__version {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-bg-code);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family-mono);
+  }
+}

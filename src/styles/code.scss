@@ -1,0 +1,90 @@
+/**
+ * 代码块样式文件
+ * 提供统一的代码展示风格
+ */
+
+.code-block {
+  position: relative;
+  background-color: #282c34;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--spacing-base);
+
+  /* ========== 代码头部 ========== */
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-base);
+    background-color: #21252b;
+    border-bottom: 1px solid #181a1f;
+  }
+
+  &__lang {
+    font-size: var(--font-size-xs);
+    color: #abb2bf;
+    font-family: var(--font-family-mono);
+    text-transform: uppercase;
+  }
+
+  &__copy {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 2px var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    color: #abb2bf;
+    background: none;
+    transition: all var(--transition-fast);
+
+    &:hover {
+      background-color: #3e4451;
+      color: #ffffff;
+    }
+  }
+
+  /* ========== 代码内容 ========== */
+  &__content {
+    padding: var(--spacing-base);
+    overflow-x: auto;
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    line-height: 1.7;
+    color: #abb2bf;
+    tab-size: 2;
+  }
+
+  /* ========== 行内代码 ========== */
+  &--inline {
+    display: inline;
+    padding: 2px var(--spacing-sm);
+    background-color: var(--color-bg-code);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family-mono);
+    font-size: 0.9em;
+    color: var(--color-primary);
+  }
+
+  /* ========== 简单代码样式（深色背景） ========== */
+  &--simple {
+    background-color: #282c34;
+    padding: var(--spacing-base);
+    border-radius: var(--radius-base);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    line-height: 1.7;
+    color: #abb2bf;
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+/**
+ * API 名称样式（侧边栏和标题中使用）
+ */
+.api-name {
+  font-family: var(--font-family-mono);
+  color: var(--color-primary);
+  font-weight: 500;
+}

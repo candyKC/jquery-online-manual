@@ -1,0 +1,104 @@
+/**
+ * 侧边栏组件样式文件
+ */
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--header-height));
+  background-color: var(--color-bg-sidebar);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  transition: width var(--transition-base);
+
+  /* ========== 分类组 ========== */
+  &__group {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  &__group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-base);
+    color: var(--color-text-inverse);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--transition-fast);
+
+    &:hover {
+      background-color: var(--color-bg-sidebar-hover);
+    }
+  }
+
+  &__group-arrow {
+    font-size: var(--font-size-xs);
+    transition: transform var(--transition-fast);
+    color: var(--color-text-secondary);
+
+    &--expanded {
+      transform: rotate(90deg);
+    }
+  }
+
+  /* ========== 子分类 ========== */
+  &__sub-group {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  &__sub-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-xs) var(--spacing-base) var(--spacing-xs) var(--spacing-xl);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--transition-fast);
+
+    &:hover {
+      background-color: var(--color-bg-sidebar-hover);
+    }
+  }
+
+  /* ========== API 项目列表 ========== */
+  &__items {
+    overflow: hidden;
+    transition: max-height var(--transition-base);
+  }
+
+  &__item {
+    display: block;
+    padding: var(--spacing-xs) var(--spacing-base) var(--spacing-xs) var(--spacing-2xl);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: var(--font-size-xs);
+    font-family: var(--font-family-mono);
+    text-decoration: none;
+    line-height: 1.6;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:hover {
+      color: var(--color-text-inverse);
+      background-color: var(--color-bg-sidebar-hover);
+    }
+
+    /* 路由激活状态 */
+    &.is-active {
+      color: var(--color-text-inverse);
+      background-color: var(--color-bg-sidebar-active);
+      border-right: 3px solid var(--color-primary-light);
+    }
+
+    /* 已废弃标记 */
+    &--deprecated {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+  }
+}

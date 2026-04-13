@@ -1,0 +1,148 @@
+/**
+ * API 数据文件 - 效果模块
+ */
+import type { ApiItem } from '@/types';
+
+export const effectsApiItems: ApiItem[] = [
+  {
+    id: 'show', name: 'show([s,[e],[fn]])', title: 'show([speed,[easing],[fn]])',
+    categoryId: 'effects', parentCategoryId: 'effects-basic',
+    description: '显示匹配的元素。如果元素本身是可见的，则不对其作任何改变。',
+    syntax: '.show() / .show(speed, [easing], [callback])',
+    parameters: [
+      { name: 'speed', type: 'Number, String', optional: true, description: '动画时长（毫秒或 "slow"/"fast"）' },
+      { name: 'easing', type: 'String', optional: true, description: '过渡效果，如 "swing"、"linear"' },
+      { name: 'callback', type: 'Function', optional: true, description: '动画完成后的回调函数' },
+    ],
+    returnValue: 'jQuery',
+    examples: [{ title: '带动画显示', code: `$("p").show("slow");`, description: '用慢速动画显示段落' }],
+    version: '1.0',
+  },
+  {
+    id: 'hide', name: 'hide([s,[e],[fn]])', title: 'hide([speed,[easing],[fn]])',
+    categoryId: 'effects', parentCategoryId: 'effects-basic',
+    description: '隐藏匹配的元素。',
+    syntax: '.hide() / .hide(speed, [easing], [callback])',
+    returnValue: 'jQuery',
+    examples: [{ title: '隐藏元素', code: `$("p").hide();`, description: '隐藏所有 p 元素' }],
+    version: '1.0',
+  },
+  {
+    id: 'slidedown', name: 'slideDown([s],[e],[fn])', title: 'slideDown([speed],[easing],[fn])',
+    categoryId: 'effects', parentCategoryId: 'effects-sliding',
+    description: '通过高度变化（向下增大）来动态地显示所有匹配的元素。',
+    syntax: '.slideDown(speed, [easing], [callback])',
+    returnValue: 'jQuery',
+    examples: [{ title: '向下滑动', code: `$("div").slideDown("slow");`, description: '向下滑动显示 div' }],
+    version: '1.0',
+  },
+  {
+    id: 'slideup', name: 'slideUp([s],[e],[fn])', title: 'slideUp([speed],[easing],[fn])',
+    categoryId: 'effects', parentCategoryId: 'effects-sliding',
+    description: '通过高度变化（向上减小）来动态地隐藏所有匹配的元素。',
+    syntax: '.slideUp(speed, [easing], [callback])',
+    returnValue: 'jQuery', version: '1.0',
+  },
+  {
+    id: 'slidetoggle', name: 'slideToggle([s,[e],[fn]])', title: 'slideToggle([speed,[easing],[fn]])',
+    categoryId: 'effects', parentCategoryId: 'effects-sliding',
+    description: '通过高度变化来切换所有匹配元素的可见性。',
+    syntax: '.slideToggle(speed, [easing], [callback])',
+    returnValue: 'jQuery', version: '1.0',
+  },
+  {
+    id: 'fadein', name: 'fadeIn([s],[e],[fn])', title: 'fadeIn([speed],[easing],[fn])',
+    categoryId: 'effects', parentCategoryId: 'effects-fading',
+    description: '通过不透明度的变化来实现所有匹配元素的淡入效果。',
+    syntax: '.fadeIn(speed, [easing], [callback])',
+    returnValue: 'jQuery',
+    examples: [{ title: '淡入显示', code: `$("div").fadeIn(1000);`, description: '用 1 秒时间淡入显示 div' }],
+    version: '1.0',
+  },
+  {
+    id: 'fadeout', name: 'fadeOut([s],[e],[fn])', title: 'fadeOut([speed],[easing],[fn])',
+    categoryId: 'effects', parentCategoryId: 'effects-fading',
+    description: '通过不透明度的变化来实现所有匹配元素的淡出效果。',
+    syntax: '.fadeOut(speed, [easing], [callback])',
+    returnValue: 'jQuery', version: '1.0',
+  },
+  {
+    id: 'fadeto', name: 'fadeTo([[s],o,[e],[fn]])', title: 'fadeTo([[speed],opacity,[easing],[fn]])',
+    categoryId: 'effects', parentCategoryId: 'effects-fading',
+    description: '把所有匹配元素的不透明度以渐进方式调整到指定的不透明度。',
+    syntax: '.fadeTo(speed, opacity, [easing], [callback])',
+    parameters: [
+      { name: 'opacity', type: 'Number', description: '要调整到的透明度值（0 到 1）' },
+    ],
+    returnValue: 'jQuery',
+    examples: [{ title: '调整透明度', code: `$("p").fadeTo("slow", 0.5);`, description: '将段落淡出到半透明' }],
+    version: '1.0',
+  },
+  {
+    id: 'fadetoggle', name: 'fadeToggle([s,[e],[fn]])', title: 'fadeToggle([speed,[easing],[fn]])',
+    categoryId: 'effects', parentCategoryId: 'effects-fading',
+    description: '通过不透明度的变化来切换所有匹配元素的淡入和淡出效果。',
+    syntax: '.fadeToggle(speed, [easing], [callback])',
+    returnValue: 'jQuery', version: '1.4.4',
+  },
+  {
+    id: 'animate', name: 'animate(p,[s],[e],[fn])', title: 'animate(properties,[speed],[easing],[fn])',
+    categoryId: 'effects', parentCategoryId: 'effects-custom',
+    description: '用于创建自定义动画的函数。通过 CSS 样式将元素从一个状态改变为另一个状态。',
+    syntax: '.animate(properties, [speed], [easing], [callback])',
+    parameters: [
+      { name: 'properties', type: 'Object', description: '一组包含作为动画属性和终值的 CSS 样式属性' },
+      { name: 'speed', type: 'Number, String', optional: true, description: '动画时长' },
+      { name: 'easing', type: 'String', optional: true, description: '过渡效果' },
+    ],
+    returnValue: 'jQuery',
+    examples: [{
+      title: '自定义动画',
+      code: `$("div").animate({\n  left: "+=50",\n  opacity: 0.5\n}, 1000, "linear");`,
+      description: '用 1 秒时间将 div 向右移动 50px 并变为半透明',
+    }],
+    version: '1.8',
+  },
+  {
+    id: 'stop', name: 'stop([c],[j])', title: 'stop([clearQueue],[jumpToEnd])',
+    categoryId: 'effects', parentCategoryId: 'effects-custom',
+    description: '停止当前正在运行的动画。',
+    syntax: '.stop([clearQueue], [jumpToEnd])',
+    parameters: [
+      { name: 'clearQueue', type: 'Boolean', optional: true, description: '是否清除动画队列中的后续动画' },
+      { name: 'jumpToEnd', type: 'Boolean', optional: true, description: '是否立即完成当前动画' },
+    ],
+    returnValue: 'jQuery', version: '1.7',
+  },
+  {
+    id: 'delay', name: 'delay(d,[q])', title: 'delay(duration,[queueName])',
+    categoryId: 'effects', parentCategoryId: 'effects-custom',
+    description: '设置一个延时来推迟后续队列中动画的执行。',
+    syntax: '.delay(duration, [queueName])',
+    parameters: [
+      { name: 'duration', type: 'Number', description: '延时时间（毫秒）' },
+    ],
+    returnValue: 'jQuery', version: '1.4',
+  },
+  {
+    id: 'finish', name: 'finish([queue])', title: 'finish([queueName])',
+    categoryId: 'effects', parentCategoryId: 'effects-custom',
+    description: '停止当前正在运行的动画，并立即将匹配元素设置为其最终值。',
+    syntax: '.finish([queueName])',
+    returnValue: 'jQuery', version: '1.9+',
+  },
+  {
+    id: 'jquery-fx-off', name: 'jQuery.fx.off', title: 'jQuery.fx.off',
+    categoryId: 'effects', parentCategoryId: 'effects-settings',
+    description: '关闭页面上的所有动画。设为 true 时立即完成动画，设为 false 则恢复。',
+    syntax: 'jQuery.fx.off',
+    returnValue: 'Boolean', version: '1.3',
+  },
+  {
+    id: 'jquery-fx-interval', name: 'jQuery.fx.interval', title: 'jQuery.fx.interval',
+    categoryId: 'effects', parentCategoryId: 'effects-settings',
+    description: '设置动画的显示帧速率（毫秒）。默认值为 13ms。',
+    syntax: 'jQuery.fx.interval',
+    returnValue: 'Number', version: '1.3',
+  },
+];
